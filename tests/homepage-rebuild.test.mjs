@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
+
+const read = path => readFile(new URL('../dist/' + path, import.meta.url), 'utf8');
+
+test('the Studio homepage leads to the work in one step and keeps its public bookmarks', async () => {
+  const home = await read('index.html');
+  const nav = home.match(/<nav[^>]+aria-label="Primary"[^>]*>(.*?)<\/nav>/s)?.[1] || '';
+  for (const id of ['what-is-coming', 'from-the-lab', 'mini-hacks']) {
+    assert.match(nav, new RegExp('href="#' + id + '"'));
+  }
+  for (const id of ['what-is-coming', 'from-the-lab', 'mini-hacks', 'cardbuddy', 'cardbuddy-documentation']) {
+    assert.equal([...home.matchAll(new RegExp('id="' + id + '"', 'g'))].length, 1, id);
+  }
+  assert.match(home, /data-design-system="phaselabs-ui@1.0.0"/);
+  assert.doesNotMatch(home, /Request tester access|signal-field/);
+});
+
+test('CardBuddy onboarding has a canonical page and retains the guide, privacy and closed-test links', async () => {
+  const html = await read('assets/cardbuddy.html');
+  assert.match(html, /rel="canonical" href="https:\/\/phaselabs\.co\.za\/assets\/cardbuddy\.html"/);
+  assert.match(html, /Request tester access/);
+  assert.match(html, /href="https:\/\/play\.google\.com\/apps\/testing\/co\.za\.phaselabs\.cardbuddy"/);
+  assert.match(html, /href="\/assets\/cardbuddy-guide\.html"/);
+  assert.match(html, /href="\/assets\/cardbuddy-privacy\.html"/);
+});

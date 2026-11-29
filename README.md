@@ -18,6 +18,7 @@ Generated files are in `dist/`; temporary server code is in `.prerender/`. Neith
 ## Page URLs and adding a page
 
 - Homepage: `/`
+- CardBuddy overview and beta access: `/assets/cardbuddy.html`
 - CardBuddy guide: `/assets/cardbuddy-guide.html`
 - TruckTime: `/assets/trucktime.html`
 - Sambane: `/assets/sambane.html`
@@ -58,3 +59,7 @@ Distinct HTML, canonicals and a sitemap improve discovery and remove the shared-
 Current hosting configuration is not managed in this repository. Public checks before this change showed existing missing paths, `/robots.txt` and `/sitemap.xml` returning `404` with the homepage error document. This change does not modify that error behavior or claim a server-side legacy redirect is active.
 
 References: [Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [Google redirect guidance](https://developers.google.com/search/docs/crawling-indexing/301-redirects), and [CloudFront default root object behavior](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html).
+
+## Homepage design system
+
+The homepage uses the PhaseLabs UI 1.0.0 colour, type and spacing tokens and the public-facing Card, Badge and Link CSS subset in `src/design/`. Update these files from the versioned release, not from a Console application build. Page composition and responsive layout live in `src/homepage.css`. The private Console package and its dependencies are not bundled. The homepage keeps public section bookmarks; full CardBuddy onboarding lives on its own page.

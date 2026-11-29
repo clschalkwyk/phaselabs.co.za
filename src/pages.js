@@ -5,10 +5,15 @@ export const siteOrigin = 'https://phaselabs.co.za';
 export const pages = [
   {
     id: 'home', path: '/', entry: 'src/App.jsx',
-    title: 'PhaseLabs | Coming soon for technical founders',
-    description: 'Building got faster. Founding didn’t. PhaseLabs is developing a venture desk to help technical founders challenge assumptions and decide what to test next. Coming soon.',
+    title: 'PhaseLabs | A venture studio for technical founders',
+    description: 'PhaseLabs is developing a venture desk for technical founders. Explore PhaseBrain, projects in development and Mini Hacks: small tools for real annoyances.',
     ogTitle: 'PhaseLabs — Building got faster. Founding didn’t.',
     ogDescription: 'A venture desk for technical founders. Clearer questions, explicit assumptions and a practical next step. In development.',
+  },
+  {
+    id: 'cardbuddy', path: '/assets/cardbuddy.html', entry: 'src/CardBuddyPage.jsx',
+    title: 'CardBuddy for Android | PhaseLabs',
+    description: 'Create and share digital business cards, collect printed cards and join the CardBuddy closed test for Android. Find the user guide and privacy policy.',
   },
   {
     id: 'cardbuddyGuide', path: '/assets/cardbuddy-guide.html', entry: 'src/CardBuddyGuide.jsx',

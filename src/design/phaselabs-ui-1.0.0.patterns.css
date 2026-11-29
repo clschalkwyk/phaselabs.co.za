@@ -1,0 +1,10 @@
+/* Public-site subset of PhaseLabs UI 1.0.0: Card, Badge and Link. */
+.pl-root [data-tone="neutral"] { --pl-tone: var(--pl-text); --pl-tone-bg: var(--pl-raised); }
+.pl-root [data-tone="accent"] { --pl-tone: var(--pl-accent); --pl-tone-bg: var(--pl-accent-soft); }
+.pl-root [data-tone="success"] { --pl-tone: var(--pl-success); --pl-tone-bg: var(--pl-success-bg); }
+.pl-root [data-tone="warning"] { --pl-tone: var(--pl-warning); --pl-tone-bg: var(--pl-warning-bg); }
+.pl-root [data-tone="info"] { --pl-tone: var(--pl-info); --pl-tone-bg: var(--pl-info-bg); }
+.pl-link { color: var(--pl-accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pl-accent) 40%, transparent); text-underline-offset: var(--pl-space-1); cursor: pointer; }
+.pl-link:hover { text-decoration-color: currentColor; }
+.pl-badge { display: inline-flex; align-items: center; justify-content: center; gap: var(--pl-space-1); max-width: 100%; padding: var(--pl-border-width) var(--pl-space-2); border: var(--pl-border-width) solid color-mix(in srgb, var(--pl-tone, var(--pl-muted)) 28%, var(--pl-line)); border-radius: var(--pl-radius-sm); color: var(--pl-tone, var(--pl-text)); background: var(--pl-tone-bg, var(--pl-raised)); font-size: var(--pl-text-xs); line-height: var(--pl-leading-relaxed); white-space: nowrap; }
+.pl-card{min-width:0;border:1px solid var(--pl-line);border-radius:var(--pl-radius-sm) var(--pl-radius-lg) var(--pl-radius-sm) var(--pl-radius-sm);background:var(--pl-surface);overflow:hidden}

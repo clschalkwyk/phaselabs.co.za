@@ -1,0 +1,15 @@
+.cardbuddy-overview {
+  --canvas: var(--pl-bg);
+  --surface: var(--pl-surface);
+  --surface-raised: var(--pl-raised);
+  --ink: var(--pl-text);
+  --body: var(--pl-muted);
+  --secondary: var(--pl-muted);
+  --cyan: var(--pl-accent);
+  --line: var(--pl-line-strong);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--pl-font-sans);
+}
+.cardbuddy-overview h1 { font-size: clamp(2.4rem, 5.3vw, 4.8rem); }
+.cardbuddy-overview .cardbuddy-nav { display: inline-flex; align-items: center; min-height: 44px; border-color: var(--line); }

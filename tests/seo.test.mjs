@@ -54,11 +54,12 @@ test('pre-rendered pages have production assets and Sambane styles without waiti
   assert.match(html, /rel="stylesheet"[^>]+href="\/assets\/SambanePage-[^"]+\.css"/);
   const home = await htmlFor(pages[0]);
   assert.ok(home.includes(`href="${pagePaths.cardbuddyGuide}"`));
-  assert.match(home, /Guide for version 1\.15 · Build 17/);
+  const cardbuddy = await htmlFor(findPage(pagePaths.cardbuddy));
+  assert.match(cardbuddy, /Guide for version 1\.15 · Build 17/);
   assert.ok(home.includes(`href="${pagePaths.sambane}"`));
   assert.doesNotMatch(home, /href="\/\?(guide|project)=/);
   const guide = await htmlFor(findPage(pagePaths.cardbuddyGuide));
-  for (const page of [home, guide]) {
+  for (const page of [cardbuddy, guide]) {
     assert.ok(page.includes('href="https://play.google.com/apps/testing/co.za.phaselabs.cardbuddy"'));
     assert.doesNotMatch(page, /href="[^"]+\.apk(?:[?#][^"]*)?"/);
   }

@@ -117,6 +117,7 @@ export default function App() {
 
       <footer className="studio-footer studio-frame">
         <p>PhaseLabs <span aria-hidden="true">/</span> Build what survives.</p>
+        <a className="pl-link" href="/assets/phaselabs-paia-manual-v1.0.pdf">PAIA manual (PDF)</a>
         <AnalyticsConsent placement="footer" />
         <small>© {import.meta.env.VITE_BUILD_YEAR} PhaseLabs · Build {import.meta.env.VITE_BUILD_HASH}</small>
       </footer>

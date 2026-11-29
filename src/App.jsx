@@ -1,5 +1,6 @@
 import logo from './assets/phaselabs-header-lockup.svg';
 import { pagePaths } from './pages.js';
+import AnalyticsConsent from './AnalyticsConsent.jsx';
 import './design/phaselabs-ui-1.0.0.tokens.css';
 import './design/phaselabs-ui-1.0.0.patterns.css';
 import './homepage.css';
@@ -11,7 +12,6 @@ const sections = [
 ];
 
 const projects = [
-  { id: 'trucktime', title: 'TruckTime', status: 'Vendor waitlist open', tone: 'success', path: pagePaths.trucktime, copy: 'Find independent food trucks by where they’ve confirmed they’re trading. Follow the wheels.' },
   { id: 'cardbuddy', title: 'CardBuddy', status: 'Closed testing', tone: 'info', path: pagePaths.cardbuddy, copy: 'Make and share digital business cards, or scan the printed ones you want to keep.' },
   { id: 'stat60', title: 'STAT-60', status: 'In development', copy: 'Exploring clearer handoffs from antimicrobial prescribing through pharmacy to bedside administration.', note: 'Not approved for clinical use.' },
   { id: 'sambane', title: 'Sambane', status: 'In development', path: pagePaths.sambane, copy: 'A procurement assistant for small-scale farmers. Compare supplier and transport options; payment is separate from the sourcing engine.' },
@@ -65,18 +65,32 @@ export default function App() {
             <h2 id="lab-title">From the lab</h2>
             <p>What we’re building and where each project stands.</p>
           </div>
-          <div className="studio-projects">
-            {projects.map(({ id, title, status, tone = 'neutral', path, copy, note }, index) => (
-              <article key={id} className="pl-card studio-card" id={id === 'cardbuddy' ? 'cardbuddy' : undefined} aria-labelledby={'lab-' + id + '-title'}>
-                <div className="studio-card-label">
-                  <span className="studio-label" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <article className="pl-card studio-feature" aria-labelledby="lab-trucktime-title">
+            <div>
+              <p className="studio-label">Featured project / Street food</p>
+              <h3 id="lab-trucktime-title">TruckTime</h3>
+              <p>Food trucks move. TruckTime is being built to show where vendors last confirmed they’re trading, so you know where to go.</p>
+            </div>
+            <div className="studio-feature-links">
+              <span className="pl-badge" data-tone="success">Vendor waitlist open</span>
+              <a className="pl-link studio-link" href={pagePaths.trucktime}>Explore TruckTime <Arrow /></a>
+            </div>
+          </article>
+          <div className="studio-project-index">
+            {projects.map(({ id, title, status, tone = 'neutral', path, copy, note }) => (
+              <article key={id} className="studio-index-row" id={id === 'cardbuddy' ? 'cardbuddy' : undefined} aria-labelledby={'lab-' + id + '-title'}>
+                <div className="studio-index-name">
+                  <h3 id={'lab-' + id + '-title'}>{title}</h3>
                   <span className="pl-badge" data-tone={tone}>{status}</span>
                 </div>
-                <h3 id={'lab-' + id + '-title'}>{title}</h3>
-                <p>{copy}</p>
-                {note && <p className="studio-card-note">{note}</p>}
-                {path && <a className="pl-link studio-link" href={path}>Explore {title} <Arrow /></a>}
-                {id === 'cardbuddy' && <a id="cardbuddy-documentation" className="pl-link studio-link studio-docs" href={pagePaths.cardbuddyGuide}>User guide <Arrow /></a>}
+                <div className="studio-index-copy">
+                  <p>{copy}</p>
+                  {note && <p className="studio-card-note">{note}</p>}
+                </div>
+                {path && <div className="studio-index-links">
+                  <a className="pl-link studio-link" href={path}>Explore {title} <Arrow /></a>
+                  {id === 'cardbuddy' && <a id="cardbuddy-documentation" className="pl-link studio-link" href={pagePaths.cardbuddyGuide}>User guide <Arrow /></a>}
+                </div>}
               </article>
             ))}
           </div>
@@ -103,6 +117,7 @@ export default function App() {
 
       <footer className="studio-footer studio-frame">
         <p>PhaseLabs <span aria-hidden="true">/</span> Build what survives.</p>
+        <AnalyticsConsent placement="footer" />
         <small>© {import.meta.env.VITE_BUILD_YEAR} PhaseLabs · Build {import.meta.env.VITE_BUILD_HASH}</small>
       </footer>
     </div>

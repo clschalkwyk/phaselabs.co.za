@@ -30,8 +30,8 @@ test('the lab overview presents all five projects with clear development status'
   assert.ok(lab, 'The homepage includes a From the lab section');
   assert.match(lab, /<h2 id="lab-title">From the lab<\/h2>/);
   assert.equal((lab.match(/<article /g) || []).length, 5);
-  assert.match(lab, /Closed testing[\s\S]*<h3 id="lab-cardbuddy-title">CardBuddy<\/h3>/);
-  assert.match(lab, /In development[\s\S]*<h3 id="lab-stat60-title">STAT-60<\/h3>/);
+  assert.match(lab, /<h3 id="lab-cardbuddy-title">CardBuddy<\/h3><span[^>]*>Closed testing<\/span>/);
+  assert.match(lab, /<h3 id="lab-stat60-title">STAT-60<\/h3><span[^>]*>In development<\/span>/);
   assert.match(lab, /Exploring clearer handoffs from antimicrobial prescribing through pharmacy to bedside administration\./);
   assert.match(lab, /Not approved for clinical use\./);
 });

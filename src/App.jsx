@@ -143,6 +143,22 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section frame" id="mini-hacks" aria-labelledby="mini-hacks-title">
+          <div className="section-heading">
+            <p className="eyebrow">Small builds from PhaseLabs</p>
+            <h2 id="mini-hacks-title">Mini Hacks</h2>
+            <p>Small tools we build to solve an annoyance we actually have.</p>
+          </div>
+          <div className="question-grid lab-grid">
+            <article className="question-card lab-project" aria-labelledby="mini-vitalsbar-title">
+              <span className="number">01 / macOS utility</span>
+              <h3 id="mini-vitalsbar-title">VitalsBar</h3>
+              <p>See what your Mac is doing without leaving what you’re doing. A terminal-inspired menu bar for disk space, network traffic, battery, memory and configured spend monitors.</p>
+              <a className="button" href={pagePaths.vitalsbar}>Read about VitalsBar <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </section>
+
         <section className="section frame cardbuddy-section" id="cardbuddy" aria-labelledby="cardbuddy-title">
           <div className="cardbuddy-copy">
             <h2 id="cardbuddy-title">CardBuddy.<br /><span>Make the introduction count.</span></h2>

@@ -21,6 +21,7 @@ Generated files are in `dist/`; temporary server code is in `.prerender/`. Neith
 - CardBuddy guide: `/assets/cardbuddy-guide.html`
 - TruckTime: `/assets/trucktime.html`
 - Sambane: `/assets/sambane.html`
+- Mini Hacks: `/#mini-hacks`; VitalsBar: `/assets/vitalsbar.html`
 - Existing privacy policy: `/assets/cardbuddy-privacy.html`
 
 Explicit `.html` URLs work as S3 objects without directory rewrites. The `/assets/` prefix stays within the deployment scope already demonstrated by the privacy policy and commit `b5561ce`. No new AWS permissions or directory-index behavior are assumed.

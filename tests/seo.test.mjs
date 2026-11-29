@@ -31,6 +31,7 @@ test('every built page has one self-canonical, complete metadata and useful raw 
     assert.ok(head.includes(`name="description" content="${escapeHtml(page.description)}"`), page.id);
     assert.ok(head.includes(`property="og:url" content="${siteOrigin}${page.path}"`), page.id);
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, page.id);
+    assert.match(html, /<div id="root" data-prerendered>/, page.id);
     assert.match(html, /<main\b/);
     assert.doesNotMatch(html, /name="robots" content="noindex|<!--page-content-->|\/src\/|Loading Sambane|data-msg=|\$!|\uFFFD/);
     assert.ok(html.indexOf('<meta charset="UTF-8"') < 1024, 'Charset remains early in the document');
@@ -115,6 +116,8 @@ test('sitemap contains only real canonical documents within its assets scope', a
 
 test('hydration leaves canonical metadata alone and browser-specific consent stays separate', async () => {
   const main = await read('../src/main.jsx');
+  assert.doesNotMatch(await read('../index.html'), /id="root" data-prerendered/);
+  assert.match(main, /root\.hasAttribute\('data-prerendered'\)/);
   assert.match(main, /hydrateRoot\(root, content\)/);
   assert.match(main, /createRoot\(document\.getElementById\('analytics-root'\)\)/);
   for (const path of ['../src/main.jsx', '../src/CardBuddyGuide.jsx', '../src/SambanePage.jsx']) {

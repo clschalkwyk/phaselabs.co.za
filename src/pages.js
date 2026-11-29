@@ -27,7 +27,11 @@ export const pages = [
     title: 'TruckTime | Follow the flavour · PhaseLabs',
     description: 'Discover the idea behind TruckTime: vendor-confirmed food-truck locations, a PWA-first pilot, and a longer-term street-food ecosystem. Vendor waitlist open; demo uses sample data.',
   },
-
+  {
+    id: 'vitalsbar', path: '/assets/vitalsbar.html', entry: 'src/VitalsBarPage.jsx',
+    title: 'VitalsBar | Mini Hacks · PhaseLabs',
+    description: 'A native Swift and AppKit menu bar utility for macOS. Check disk space, network traffic, battery, memory, and configured API credit and cloud cost monitors at a glance.',
+  },
 ];
 
 export const pagePaths = Object.fromEntries(pages.map(page => [page.id, page.path]));

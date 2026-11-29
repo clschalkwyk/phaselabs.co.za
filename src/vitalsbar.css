@@ -1,0 +1,32 @@
+.vitalsbar-readout {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #507660;
+  border-top: 2px solid #9ce6a9;
+  background: #101d18;
+  color: #bef1c6;
+  font: 500 clamp(12px, 1.45vw, 15px)/1.5 ui-monospace, Menlo, monospace;
+}
+.vitalsbar-readout figcaption,
+.vitalsbar-readout dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.vitalsbar-readout figcaption {
+  padding: 13px clamp(12px, 2.4vw, 28px);
+  border-bottom: 1px solid #507660;
+  color: #b4cabc;
+  font-size: 11px;
+}
+.vitalsbar-readout dl {
+  margin: 0;
+  padding: 0 clamp(12px, 2.4vw, 28px);
+}
+.vitalsbar-readout dl > div { padding: 12px 0; }
+.vitalsbar-readout dl > div + div { border-top: 1px solid #355245; }
+.vitalsbar-readout dt, .vitalsbar-readout dd { margin: 0; }
+.vitalsbar-readout dt { color: #d2ded7; }
+.vitalsbar-readout dd span { white-space: nowrap; }
+.vitalsbar-shell .site-header .header-link { display: inline-block; text-align: right; }

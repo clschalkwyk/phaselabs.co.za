@@ -16,7 +16,7 @@ async function start() {
   if (root.hasAttribute('data-prerendered')) hydrateRoot(root, content);
   else createRoot(root).render(content);
   // Consent is browser-specific and never part of the server-rendered tree.
-  createRoot(document.getElementById('analytics-root')).render(<StrictMode><AnalyticsConsent /></StrictMode>);
+  if (page.id !== 'home') createRoot(document.getElementById('analytics-root')).render(<StrictMode><AnalyticsConsent /></StrictMode>);
 }
 
 start().catch(error => {

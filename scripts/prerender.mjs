@@ -9,7 +9,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const template = await readFile(resolve(dist, 'index.html'), 'utf8');
 const manifest = JSON.parse(await readFile(resolve(dist, '.vite/manifest.json'), 'utf8'));
-if (!template.includes('<!--page-content-->') || !template.includes('<!--page-head-start-->')) throw new Error('The page template is missing its render markers.');
+const pageRoot = '<div id="root"><!--page-content--></div>';
+if (!template.includes(pageRoot) || !template.includes('<!--page-head-start-->')) throw new Error('The page template is missing its render markers.');
 
 function cssFor(entry, seen = new Set()) {
   if (seen.has(entry)) return [];
@@ -30,7 +31,7 @@ for (const page of pages) {
   const links = css.map(file => `<link rel="stylesheet" crossorigin href="/${escapeHtml(file)}" />`);
   links.push(`<link rel="modulepreload" crossorigin href="/${escapeHtml(manifest[entry].file)}" />`);
   let html = template.replace(/<!--page-head-start-->[\s\S]*?<!--page-head-end-->/, () => pageHead(page));
-  html = html.replace('<!--page-content-->', () => content);
+  html = html.replace(pageRoot, () => '<div id="root" data-prerendered>' + content + '</div>');
   html = html.replace('</head>', () => `${links.join('\n    ')}\n  </head>`);
   if (page.id === 'home') html = html.replace('<meta charset="UTF-8" />', () => `<meta charset="UTF-8" />\n    ${legacyBrowserScript()}`);
   const file = resolve(dist, page.path === '/' ? 'index.html' : page.path.slice(1));

@@ -13,7 +13,7 @@ async function start() {
   const root = document.getElementById('root');
   const content = <StrictMode><Page /></StrictMode>;
   // The production HTML is useful before JavaScript; hydrate rather than replace it.
-  if (root.querySelector('.site-shell')) hydrateRoot(root, content);
+  if (root.hasAttribute('data-prerendered')) hydrateRoot(root, content);
   else createRoot(root).render(content);
   // Consent is browser-specific and never part of the server-rendered tree.
   createRoot(document.getElementById('analytics-root')).render(<StrictMode><AnalyticsConsent /></StrictMode>);

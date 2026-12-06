@@ -26,10 +26,15 @@ test('CardBuddy onboarding has a canonical page and retains the guide, privacy a
   assert.match(html, /href="\/assets\/cardbuddy-privacy\.html"/);
 });
 
-test('TruckTime is featured and the other four projects stay in an ordered portfolio index', async () => {
+test('TruckTime and DemoArena are featured above the ordered portfolio index', async () => {
   const home = await read('index.html');
   assert.match(home, /<article[^>]+class="[^"]*studio-feature[^"]*"[^>]+aria-labelledby="lab-trucktime-title"/);
   assert.match(home, /Vendor waitlist open/);
+  assert.match(home, /<article[^>]+class="[^"]*studio-feature[^"]*"[^>]+aria-labelledby="lab-demoarena-title"/);
+  const demoarena = home.match(/<article[^>]+aria-labelledby="lab-demoarena-title"[^>]*>(.*?)<\/article>/s)?.[1] || '';
+  assert.match(demoarena, /<h3 id="lab-demoarena-title">DemoArena<\/h3>/);
+  assert.match(demoarena, /In development/);
+  assert.match(demoarena, /href="https:\/\/demoarena\.tech\/">Explore DemoArena/);
   const index = home.match(/<div class="studio-project-index">([\s\S]*?)<\/section>/)?.[1] || '';
   assert.deepEqual([...index.matchAll(/id="lab-([^"]+)-title"/g)].map(([, name]) => name), ['cardbuddy', 'stat60', 'sambane', 'communityboard']);
 });

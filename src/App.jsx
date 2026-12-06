@@ -76,6 +76,17 @@ export default function App() {
               <a className="pl-link studio-link" href={pagePaths.trucktime}>Explore TruckTime <Arrow /></a>
             </div>
           </article>
+          <article className="pl-card studio-feature" aria-labelledby="lab-demoarena-title">
+            <div>
+              <p className="studio-label">Featured project / Hackathons</p>
+              <h3 id="lab-demoarena-title">DemoArena</h3>
+              <p>Run hackathon demo day from one workspace. DemoArena brings the running order, live pitches, judging and replays together for in-person and hybrid events.</p>
+            </div>
+            <div className="studio-feature-links">
+              <span className="pl-badge" data-tone="info">In development</span>
+              <a className="pl-link studio-link" href="https://demoarena.tech/">Explore DemoArena <Arrow /></a>
+            </div>
+          </article>
           <div className="studio-project-index">
             {projects.map(({ id, title, status, tone = 'neutral', path, copy, note }) => (
               <article key={id} className="studio-index-row" id={id === 'cardbuddy' ? 'cardbuddy' : undefined} aria-labelledby={'lab-' + id + '-title'}>

@@ -36,5 +36,5 @@ test('TruckTime and DemoArena are featured above the ordered portfolio index', a
   assert.match(demoarena, /In development/);
   assert.match(demoarena, /href="https:\/\/demoarena\.tech\/">Explore DemoArena/);
   const index = home.match(/<div class="studio-project-index">([\s\S]*?)<\/section>/)?.[1] || '';
-  assert.deepEqual([...index.matchAll(/id="lab-([^"]+)-title"/g)].map(([, name]) => name), ['cardbuddy', 'stat60', 'sambane', 'communityboard']);
+  assert.deepEqual([...index.matchAll(/id="lab-([^"]+)-title"/g)].map(([, name]) => name), ['cardbuddy', 'sambane', 'communityboard']);
 });

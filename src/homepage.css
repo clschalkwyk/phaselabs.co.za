@@ -142,3 +142,8 @@
 }
 .phase-critter > :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .phase-critter[data-rendered] > svg { visibility: hidden; }
+
+.studio-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.2rem; margin-top: 1.55rem; }
+.studio-hero-actions .studio-cta { margin-top: 0; }
+.studio-services-link { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--pl-text); text-underline-offset: .25em; }
+.studio-services-link:hover { color: var(--pl-accent); }

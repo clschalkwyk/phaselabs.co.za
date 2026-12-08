@@ -1,0 +1,7 @@
+.services .studio-hero { align-items: start; }
+.services .studio-brain { align-self: center; }
+.services .studio-hero h1 { max-width: 12ch; }
+.services .studio-panel-body h2 { max-width: 15ch; }
+.services .services-address { margin-top: .65rem; color: var(--pl-muted); overflow-wrap: anywhere; }
+.services .services-address strong { color: var(--pl-text); font-weight: 550; }
+.services .studio-section-heading > p:last-child { max-width: 65ch; }

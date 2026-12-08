@@ -132,3 +132,13 @@
   .studio-feature { grid-template-columns: minmax(0, 1fr); }
   .studio-feature-links { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0 .65rem; }
 }
+
+/* A postcard-sized experiment, not a second hero. */
+.studio-brain-heading { display: flex; align-items: center; justify-content: space-between; gap: .35rem; }
+.phase-critter {
+  position: relative; display: block; width: clamp(4.15rem, 15vw, 6.9rem); flex: none;
+  aspect-ratio: 112 / 96; margin-block: -.55rem -.42rem;
+  background: radial-gradient(ellipse at 50% 63%, rgb(0 232 242 / .12), transparent 66%);
+}
+.phase-critter > :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.phase-critter[data-rendered] > svg { visibility: hidden; }

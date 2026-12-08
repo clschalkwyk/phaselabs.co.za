@@ -1,6 +1,7 @@
 import logo from './assets/phaselabs-header-lockup.svg';
 import { pagePaths } from './pages.js';
 import AnalyticsConsent from './AnalyticsConsent.jsx';
+import PhaseCritter from './PhaseCritter.jsx';
 import './design/phaselabs-ui-1.0.0.tokens.css';
 import './design/phaselabs-ui-1.0.0.patterns.css';
 import './homepage.css';
@@ -46,7 +47,7 @@ export default function App() {
               <span className="pl-badge" data-tone="accent">In development</span>
             </div>
             <div className="studio-panel-body">
-              <h2 id="phasebrain-title">PhaseBrain</h2>
+              <div className="studio-brain-heading"><h2 id="phasebrain-title">PhaseBrain</h2><PhaseCritter /></div>
               <p>Keep the evidence, assumptions and decisions behind a venture in one place, then decide what to test next.</p>
               <ol className="studio-steps">
                 <li><span aria-hidden="true">01</span> Is the problem worth solving?</li>

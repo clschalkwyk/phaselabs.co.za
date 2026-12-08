@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { basename, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, siteOrigin, sitemapPaths } from '../src/pages.js';
@@ -35,7 +35,7 @@ for (const page of pages) {
   html = html.replace('</head>', () => `${links.join('\n    ')}\n  </head>`);
   if (page.id === 'home') {
     html = html.replace('<meta charset="UTF-8" />', () => `<meta charset="UTF-8" />\n    ${legacyBrowserScript()}`);
-    html = html.replace('</head>', '  <link rel="describedby" href="/llms.txt" />\n  </head>');
+    html = html.replace('</head>', '  <link rel="describedby" href="/assets/llms.txt" />\n  </head>');
   }
   const file = resolve(dist, page.path === '/' ? 'index.html' : page.path.slice(1));
   if (!file.startsWith(`${dist}/`)) throw new Error(`Invalid output path for ${page.id}`);
@@ -48,4 +48,5 @@ const sitemap = paths => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns=
 await writeFile(resolve(dist, 'assets/sitemap.xml'), sitemap(sitemapPaths));
 await writeFile(resolve(dist, 'sitemap.xml'), sitemap(['/', ...sitemapPaths]));
 await writeFile(resolve(dist, 'robots.txt'), `Sitemap: ${siteOrigin}/sitemap.xml\n`);
+await copyFile(resolve(dist, 'llms.txt'), resolve(dist, 'assets/llms.txt'));
 await writeFile(resolve(root, '.prerender/cloudfront-legacy-redirects.js'), cloudFrontRedirectFunction());

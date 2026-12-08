@@ -23,6 +23,7 @@ test('robots discovers the root sitemap without changing access policy', async (
 
 test('the short agent guide links only to public on-site destinations', async () => {
   const guide = await read('llms.txt');
+  assert.equal(await read('assets/llms.txt'), guide);
   assert.match(guide, /^# PhaseLabs\n\n> /);
   assert.match(guide, /PhaseBrain[^\n]*in development/i);
   assert.match(guide, /Work with PhaseLabs/);
@@ -37,5 +38,5 @@ test('the short agent guide links only to public on-site destinations', async ()
     await access(new URL('../dist/' + path, import.meta.url));
     if (url.hash) assert.ok((await read(path)).includes('id="' + url.hash.slice(1) + '"'), url.href);
   }
-  assert.match(await read('index.html'), /rel="describedby" href="\/llms\.txt"/);
+  assert.match(await read('index.html'), /rel="describedby" href="\/assets\/llms\.txt"/);
 });

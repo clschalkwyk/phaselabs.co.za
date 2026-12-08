@@ -33,7 +33,10 @@ for (const page of pages) {
   let html = template.replace(/<!--page-head-start-->[\s\S]*?<!--page-head-end-->/, () => pageHead(page));
   html = html.replace(pageRoot, () => '<div id="root" data-prerendered>' + content + '</div>');
   html = html.replace('</head>', () => `${links.join('\n    ')}\n  </head>`);
-  if (page.id === 'home') html = html.replace('<meta charset="UTF-8" />', () => `<meta charset="UTF-8" />\n    ${legacyBrowserScript()}`);
+  if (page.id === 'home') {
+    html = html.replace('<meta charset="UTF-8" />', () => `<meta charset="UTF-8" />\n    ${legacyBrowserScript()}`);
+    html = html.replace('</head>', '  <link rel="describedby" href="/llms.txt" />\n  </head>');
+  }
   const file = resolve(dist, page.path === '/' ? 'index.html' : page.path.slice(1));
   if (!file.startsWith(`${dist}/`)) throw new Error(`Invalid output path for ${page.id}`);
   await mkdir(dirname(file), { recursive: true });
@@ -41,6 +44,8 @@ for (const page of pages) {
   console.log(`Rendered ${page.path} (${Buffer.byteLength(html)} bytes)`);
 }
 
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(path => `  <url><loc>${escapeHtml(siteOrigin + path)}</loc></url>`).join('\n')}\n</urlset>\n`;
-await writeFile(resolve(dist, 'assets/sitemap.xml'), sitemap);
+const sitemap = paths => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path => `  <url><loc>${escapeHtml(siteOrigin + path)}</loc></url>`).join('\n')}\n</urlset>\n`;
+await writeFile(resolve(dist, 'assets/sitemap.xml'), sitemap(sitemapPaths));
+await writeFile(resolve(dist, 'sitemap.xml'), sitemap(['/', ...sitemapPaths]));
+await writeFile(resolve(dist, 'robots.txt'), `Sitemap: ${siteOrigin}/sitemap.xml\n`);
 await writeFile(resolve(root, '.prerender/cloudfront-legacy-redirects.js'), cloudFrontRedirectFunction());

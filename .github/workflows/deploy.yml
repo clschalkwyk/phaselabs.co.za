@@ -48,9 +48,15 @@ jobs:
       - name: Publish assets, then HTML
         if: inputs.publish
         run: |
+          # Publish the exact new keys first: an IAM denial here must not change homepage HTML.
+          for file in sitemap.xml robots.txt llms.txt; do
+            type='text/plain; charset=utf-8'
+            if [[ "$file" == sitemap.xml ]]; then type='application/xml; charset=utf-8'; fi
+            aws s3 cp "dist/$file" "s3://$S3_BUCKET/$file" --content-type "$type" --cache-control 'no-cache,no-store,must-revalidate'
+          done
           aws s3 sync dist/assets/ "s3://$S3_BUCKET/assets/" --exclude '*.html' --exclude 'sitemap.xml' --cache-control 'public,max-age=31536000,immutable'
           aws s3 cp dist/phaselabs-icon.svg "s3://$S3_BUCKET/phaselabs-icon.svg" --cache-control 'no-cache'
-          paths=(/ '/?*' /index.html '/index.html?*' /phaselabs-icon.svg /assets/sitemap.xml)
+          paths=(/ '/?*' /index.html '/index.html?*' /phaselabs-icon.svg /assets/sitemap.xml /sitemap.xml /robots.txt /llms.txt)
           while IFS= read -r -d '' html; do
             key="${html#dist/}"
             aws s3 cp "$html" "s3://$S3_BUCKET/$key" --content-type 'text/html; charset=utf-8' --cache-control 'no-cache,no-store,must-revalidate'
@@ -69,6 +75,15 @@ jobs:
             curl --fail --silent --show-error --retry 3 "$legacy_url" -o /tmp/live-legacy.html
             cmp dist/index.html /tmp/live-legacy.html
           done < <(node --input-type=module -e 'import { legacyRoutes, siteOrigin } from "./src/pages.js"; for (const path of ["/", "/index.html"]) for (const route of legacyRoutes) console.log(`${siteOrigin}${path}?${route.key}=${route.value}`);')
+          for file in sitemap.xml robots.txt llms.txt; do
+            type=$(curl --fail --silent --show-error --retry 3 "https://phaselabs.co.za/$file" -o /tmp/live-discovery --write-out '%{content_type}')
+            cmp "dist/$file" /tmp/live-discovery
+            if [[ "$file" == sitemap.xml ]]; then
+              [[ "$type" == application/xml* ]]
+            else
+              [[ "$type" == text/plain* ]]
+            fi
+          done
           for asset in dist/assets/*; do
             curl --fail --silent --show-error --retry 3 "https://phaselabs.co.za/assets/$(basename "$asset")" -o /tmp/live-asset
             cmp "$asset" /tmp/live-asset

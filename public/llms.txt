@@ -1,0 +1,17 @@
+# PhaseLabs
+
+> PhaseLabs is a Cape Town software studio building tools and testing product ideas. It also helps small software teams and agencies repair broken API integrations, unreliable data feeds, and manual reporting workflows.
+
+## Start here
+
+- [PhaseLabs homepage](https://phaselabs.co.za/): What the studio is building and where to find public projects.
+- [Work with PhaseLabs](https://phaselabs.co.za/assets/work-with-us.html): Integration repair, scoped one problem at a time. Enquiries: build@phaselabs.co.za.
+- [PhaseBrain](https://phaselabs.co.za/#what-is-coming): A venture desk for technical founders, in development.
+
+## Projects and guides
+
+- [TruckTime](https://phaselabs.co.za/assets/trucktime.html): Food-truck discovery based on vendor-confirmed trading locations. The demo uses sample data; the vendor waitlist is open.
+- [CardBuddy](https://phaselabs.co.za/assets/cardbuddy.html): Digital business cards and card collection on Android, in closed testing.
+- [CardBuddy user guide](https://phaselabs.co.za/assets/cardbuddy-guide.html): Installation, sharing, collecting cards, and backup.
+- [Sambane](https://phaselabs.co.za/assets/sambane.html): Farm input procurement assistant in development; the farmer makes the final decision.
+- [VitalsBar](https://phaselabs.co.za/assets/vitalsbar.html): A native macOS menu bar utility for system and configured service metrics.

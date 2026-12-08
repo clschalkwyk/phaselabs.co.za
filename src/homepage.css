@@ -147,3 +147,17 @@
 .studio-hero-actions .studio-cta { margin-top: 0; }
 .studio-services-link { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--pl-text); text-underline-offset: .25em; }
 .studio-services-link:hover { color: var(--pl-accent); }
+
+.phase-critter-station { display: grid; justify-items: center; flex: none; }
+.phase-arcade {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  min-height: 44px; padding: .25rem .5rem; border: 1px solid transparent;
+  border-radius: .45rem; background: transparent; color: var(--pl-muted);
+  font: inherit; font-size: .75rem; white-space: nowrap; cursor: pointer;
+}
+.phase-arcade span { color: var(--pl-accent); font-size: .9rem; }
+.phase-arcade:hover, .phase-arcade[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--pl-accent) 35%, transparent);
+  background: rgb(0 232 242 / .07); color: var(--pl-accent);
+}
+.phase-arcade:focus-visible { outline: 2px solid var(--pl-accent); outline-offset: 2px; }

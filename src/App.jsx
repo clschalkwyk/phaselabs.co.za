@@ -13,7 +13,6 @@ const sections = [
 
 const projects = [
   { id: 'cardbuddy', title: 'CardBuddy', status: 'Closed testing', tone: 'info', path: pagePaths.cardbuddy, copy: 'Make and share digital business cards, or scan the printed ones you want to keep.' },
-  { id: 'stat60', title: 'STAT-60', status: 'In development', copy: 'Exploring clearer handoffs from antimicrobial prescribing through pharmacy to bedside administration.', note: 'Not approved for clinical use.' },
   { id: 'sambane', title: 'Sambane', status: 'In development', path: pagePaths.sambane, copy: 'A procurement assistant for small-scale farmers. Compare supplier and transport options; payment is separate from the sourcing engine.' },
   { id: 'communityboard', title: 'CommunityBoard', status: 'In development', path: 'https://communityboard.co.za/', copy: 'A searchable home for the useful answers your neighbourhood keeps repeating on WhatsApp.' },
 ];

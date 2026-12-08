@@ -39,7 +39,10 @@ export default function App() {
             <p className="studio-kicker"><span /> An independent venture studio</p>
             <h1 id="hero-title">Building got faster.<br /><span>Founding didn’t.</span></h1>
             <p className="studio-deck">PhaseLabs builds tools and tests ideas in the open. We’re building PhaseBrain to help technical founders decide what’s worth building before committing months to it.</p>
-            <a className="studio-cta" href="#from-the-lab">Explore the projects <Arrow down /></a>
+            <div className="studio-hero-actions">
+              <a className="studio-cta" href="#from-the-lab">Explore the projects <Arrow down /></a>
+              <a className="studio-services-link" href={pagePaths.services}>Work with us <Arrow /></a>
+            </div>
           </div>
           <aside className="pl-card studio-brain" id="what-is-coming" aria-labelledby="phasebrain-title">
             <div className="studio-panel-top">

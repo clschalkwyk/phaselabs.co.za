@@ -11,6 +11,11 @@ export const pages = [
     ogDescription: 'A venture desk for technical founders. Clearer questions, explicit assumptions and a practical next step. In development.',
   },
   {
+    id: 'services', path: '/assets/work-with-us.html', entry: 'src/ServicesPage.jsx',
+    title: 'Work with PhaseLabs | API and data integration repairs',
+    description: 'PhaseLabs helps small software teams and agencies fix one broken API integration, unreliable data feed or reporting workflow at a time.',
+  },
+  {
     id: 'cardbuddy', path: '/assets/cardbuddy.html', entry: 'src/CardBuddyPage.jsx',
     title: 'CardBuddy for Android | PhaseLabs',
     description: 'Create and share digital business cards, collect printed cards and join the CardBuddy closed test for Android. Find the user guide and privacy policy.',

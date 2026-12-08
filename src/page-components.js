@@ -1,4 +1,5 @@
 export const pageLoaders = {
+  services: () => import('./ServicesPage.jsx'),
   vitalsbar: () => import('./VitalsBarPage.jsx'),
   trucktime: () => import('./TruckTimePage.jsx'),
   home: () => import('./App.jsx'),

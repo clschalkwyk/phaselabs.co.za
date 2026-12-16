@@ -37,7 +37,7 @@ test('the lab overview presents all five projects with clear development status'
 test('the overview reuses CardBuddy details without duplicate signup or invented project links', () => {
   assert.deepEqual([...lab.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
     '/assets/trucktime.html',
-    'https://demoarena.tech/',
+    'https://demoarena.tech/demo',
     '/assets/cardbuddy.html',
     '/assets/cardbuddy-guide.html',
     '/assets/sambane.html',

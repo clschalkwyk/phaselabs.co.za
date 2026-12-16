@@ -41,8 +41,7 @@ export default function App() {
             <h1 id="hero-title">Building got faster.<br /><span>Founding didn’t.</span></h1>
             <p className="studio-deck">PhaseLabs builds tools and tests ideas in the open. We’re building PhaseBrain to help technical founders decide what’s worth building before committing months to it.</p>
             <div className="studio-hero-actions">
-              <a className="studio-cta" href="#from-the-lab">Explore the projects <Arrow down /></a>
-              <a className="studio-services-link" href={pagePaths.services}>Work with us <Arrow /></a>
+              <a className="studio-cta" href="#from-the-lab">Explore our products <Arrow down /></a>
             </div>
           </div>
           <aside className="pl-card studio-brain" id="what-is-coming" aria-labelledby="phasebrain-title">
@@ -132,6 +131,7 @@ export default function App() {
 
       <footer className="studio-footer studio-frame">
         <p>PhaseLabs <span aria-hidden="true">/</span> Build what survives.</p>
+        <a className="pl-link" href={pagePaths.services}>Integration repair</a>
         <a className="pl-link" href="/assets/phaselabs-company-paia-2026-12-08.pdf">PAIA manual (PDF)</a>
         <AnalyticsConsent placement="footer" />
         <small>© {import.meta.env.VITE_BUILD_YEAR} PhaseLabs · Build {import.meta.env.VITE_BUILD_HASH}</small>

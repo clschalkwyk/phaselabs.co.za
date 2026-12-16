@@ -82,13 +82,13 @@ export default function App() {
           </article>
           <article className="pl-card studio-feature" aria-labelledby="lab-demoarena-title">
             <div>
-              <p className="studio-label">Featured project / Hackathons</p>
+              <p className="studio-label">Latest build / Hackathons</p>
               <h3 id="lab-demoarena-title">DemoArena</h3>
-              <p>Run hackathon demo day from one workspace. DemoArena brings the running order, live pitches, judging and replays together for in-person and hybrid events.</p>
+              <p>Run a sample hackathon finale. Move a team up the pitch queue, score a pitch, and see the event from the organiser, judge and spectator views. No sign-in needed.</p>
             </div>
             <div className="studio-feature-links">
-              <span className="pl-badge" data-tone="info">In development</span>
-              <a className="pl-link studio-link" href="https://demoarena.tech/">Explore DemoArena <Arrow /></a>
+              <span className="pl-badge" data-tone="info">Public demo</span>
+              <a className="pl-link studio-link" href="https://demoarena.tech/demo">Try the interactive demo <Arrow /></a>
             </div>
           </article>
           <div className="studio-project-index">

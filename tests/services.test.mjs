@@ -5,10 +5,13 @@ import { pagePaths } from '../src/pages.js';
 
 const dist = name => readFile(new URL('../dist/' + name, import.meta.url), 'utf8');
 
-test('the homepage offers a secondary path to services without replacing the project CTA', async () => {
+test('the homepage leads with products and links to integration repair only in the footer', async () => {
   const html = await dist('index.html');
-  assert.match(html, /class="studio-cta" href="#from-the-lab">Explore the projects/);
-  assert.match(html, /class="studio-services-link" href="\/assets\/work-with-us\.html">Work with us/);
+  assert.match(html, /class="studio-cta" href="#from-the-lab">Explore our products/);
+  const footer = html.match(/<footer\b[^>]*>(.*?)<\/footer>/s)?.[1] || '';
+  assert.match(footer, /href="\/assets\/work-with-us\.html">Integration repair<\/a>/);
+  assert.equal([...html.matchAll(/href="\/assets\/work-with-us\.html"/g)].length, 1);
+  assert.doesNotMatch(html, /Work with us/);
   assert.match(html, /class="phase-critter"/);
 });
 
